@@ -36,6 +36,7 @@
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
 
+                    <Button x:Name="AdminBtn" Content="✒️" ToolTip="Панель администратора" Style="{DynamicResource Button5}" Click="AdminBtn_Click" Visibility="Collapsed"/>
                     <Button x:Name="FavBtn" Content="❤︎" ToolTip="Избранное" Style="{DynamicResource Button5}" Click="FavBtn_Click"/>
                     <Button x:Name="CartBtn" Content="🛒" ToolTip="Корзина" Style="{DynamicResource Button5}" Click="CartBtn_Click"/>
                     <Button x:Name="ProfileBtn" Content="👤" ToolTip="Профиль" Style="{DynamicResource Button5}" Click="ProfileBtn_Click"/>

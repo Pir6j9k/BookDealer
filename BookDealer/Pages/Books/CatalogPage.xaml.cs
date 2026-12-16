@@ -154,6 +154,7 @@ namespace BookDealer.Pages.Books
                 }
 
                 item = new CartItem { UserID = userId, BookID = book.BookID, AddedAt = DateTime.Now };
+                item.Quantity = 1;
                 Core.DB.CartItems.Add(item);
                 Core.DB.SaveChanges();
 
@@ -220,10 +221,11 @@ namespace BookDealer.Pages.Books
 
         private void BookLb_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+
             var book = BookLb.SelectedItem as Book;
             if(book == null) return;
             BookLb.SelectedItem = null;
-            NavigationService.Navigate(new Pages.Books.BookCardPage());
+            NavigationService.Navigate(new Pages.Books.BookCardPage(book));
         }
 
         private string _searchText = "";
@@ -235,6 +237,16 @@ namespace BookDealer.Pages.Books
 
             _searchText = text;
             LoadBooks();
+        }
+
+        private void PriceFromTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
+
+        private void PriceToTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
         }
     }
 }

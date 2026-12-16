@@ -32,6 +32,7 @@
           <Property Name="CartItemID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="UserID" Type="int" Nullable="false" />
           <Property Name="BookID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
           <Property Name="AddedAt" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="Complaints">
@@ -64,6 +65,7 @@
           <Property Name="PaymentMethod" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="PaymentStatus" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="TransactionID" Type="nvarchar" MaxLength="100" />
+          <Property Name="DeliveryAddress" Type="nvarchar" MaxLength="500" />
           <Property Name="PurchasedAt" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="ReadingLists">
@@ -383,6 +385,7 @@
           <Property Name="CartItemID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="UserID" Type="Int32" Nullable="false" />
           <Property Name="BookID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
           <Property Name="AddedAt" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="Book" Relationship="Self.FK_CartItems_Book" FromRole="CartItems" ToRole="Books" />
           <NavigationProperty Name="User" Relationship="Self.FK_CartItems_User" FromRole="CartItems" ToRole="Users" />
@@ -421,6 +424,7 @@
           <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="PaymentStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TransactionID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DeliveryAddress" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="PurchasedAt" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="Book" Relationship="Self.FK_Purchases_Book" FromRole="Purchases" ToRole="Books" />
           <NavigationProperty Name="User" Relationship="Self.FK_Purchases_User" FromRole="Purchases" ToRole="Users" />
@@ -725,6 +729,7 @@
                 <ScalarProperty Name="CartItemID" ColumnName="CartItemID" />
                 <ScalarProperty Name="UserID" ColumnName="UserID" />
                 <ScalarProperty Name="BookID" ColumnName="BookID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
                 <ScalarProperty Name="AddedAt" ColumnName="AddedAt" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -760,6 +765,7 @@
                 <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
                 <ScalarProperty Name="PaymentStatus" ColumnName="PaymentStatus" />
                 <ScalarProperty Name="TransactionID" ColumnName="TransactionID" />
+                <ScalarProperty Name="DeliveryAddress" ColumnName="DeliveryAddress" />
                 <ScalarProperty Name="PurchasedAt" ColumnName="PurchasedAt" />
               </MappingFragment>
             </EntityTypeMapping>

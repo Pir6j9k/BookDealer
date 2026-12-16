@@ -9,6 +9,46 @@
       Title="Корзина">
 
     <Grid>
-        <TextBlock Text="У программиста лапки.😿" Style="{DynamicResource Title1Text}" TextAlignment="Center" HorizontalAlignment="Center"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+        <ListBox x:Name="CartLb" Grid.Column="0" SelectionChanged="CartLb_SelectionChanged" Style="{DynamicResource CartLb}" d:ItemsSource="{d:SampleData ItemCount=5}">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+
+                        <Image Height="150" Source="{Binding CartItem.Book.CoverPath}" Stretch="UniformToFill"/>
+                        <StackPanel VerticalAlignment="Center" Margin="10">
+                            <TextBlock Text="{Binding CartItem.Book.Title}"  TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding CartItem.Book.Author}" Style="{DynamicResource Side3Text}"/>
+                            <TextBlock Text="{Binding CartItem.Book.Description}" Style="{DynamicResource Side3Text}" TextWrapping="Wrap" Width="777"/>
+                            <TextBlock Text="{Binding LineTotal, StringFormat={}{0:N0} ₽}" Style="{DynamicResource Side1Text}"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Content="−" Tag="{Binding}" Style="{DynamicResource Button5}" FontWeight="Bold" Click="DecreaseQuantity_Click"/>
+                                <TextBlock Text="{Binding Quantity}" MinWidth="30" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Content="+" Tag="{Binding}" Style="{DynamicResource Button5}" Click="IncreaseQuantity_Click"/>
+                            <Button Content="Удалить" Style="{DynamicResource Button4}" Tag="{Binding}" Click="RemoveCartItem_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="EmptyMessage" Text="Корзина пуста" Style="{DynamicResource Title1Text}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+
+        <Border Grid.Column="1" Style="{DynamicResource Border}" Height="150" Width="auto" VerticalAlignment="Top">
+            <StackPanel> 
+                <TextBlock x:Name="TotalText" Style="{DynamicResource TitleText}" TextWrapping="Wrap"/>
+                <Button x:Name="CheckoutBtn" Content="Перейти к оплате" Click="CheckoutBtn_Click" IsEnabled="False"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

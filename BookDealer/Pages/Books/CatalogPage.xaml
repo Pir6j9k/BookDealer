@@ -44,11 +44,11 @@
                     <TextBlock Text="Цена, ₽" Style="{DynamicResource SideText}"/>
                     <StackPanel Orientation="Horizontal" Width="auto">
                         <Border Style="{DynamicResource Border}" Width="50" >
-                            <TextBox x:Name="PriceFromTextBox" />
+                            <TextBox x:Name="PriceFromTextBox" TextChanged="PriceFromTextBox_TextChanged" />
                         </Border>
                         <TextBlock Text="—" />
                         <Border Style="{DynamicResource Border}" Width="50">
-                            <TextBox x:Name="PriceToTextBox"/>
+                            <TextBox x:Name="PriceToTextBox" TextChanged="PriceToTextBox_TextChanged"/>
                         </Border>
                     </StackPanel>
 
@@ -75,9 +75,8 @@
                 </ListBox.ItemsPanel>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border>
                             <StackPanel>
-                                <Image Source="{Binding CoverPath}" Stretch="UniformToFill"/>
+                                <Image  Height="400" Source="{Binding CoverPath}" Stretch="UniformToFill"/>
 
                                 <TextBlock Text="{Binding Title}"/>
                                 <TextBlock Text="{Binding Author}" Style="{DynamicResource Side3Text}"/>
@@ -87,7 +86,6 @@
                                     <TextBlock Text="{Binding Price, StringFormat={}{0:N0} ₽}" Style="{DynamicResource Side1Text}" VerticalAlignment="Center"/>
                                 </DockPanel>
                             </StackPanel>
-                        </Border>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

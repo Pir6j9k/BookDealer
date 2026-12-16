@@ -5,112 +5,78 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:BookDealer.Pages.Books"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="1000" d:DesignWidth="800"
       Title="Карточка книги">
 
     <Grid>
-        <TextBlock Text="У программиста лапки.😿" Style="{DynamicResource Title1Text}" TextAlignment="Center" HorizontalAlignment="Center"/>
+        <ScrollViewer>
 
-        <!--<StackPanel Margin="20">
+            <StackPanel Margin="20">
 
-            <Grid Margin="15">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <Border Width="250" Height="350">
+                    <Image x:Name="CoverImage" Grid.Column="0" Height="600" Width="auto" Margin="10" Source="{Binding CoverPath, TargetNullValue=/Images/no-title.png}" Stretch="UniformToFill" />
 
-                    <Image x:Name="CoverImage" Stretch="UniformToFill"/>
+
+                    <StackPanel Grid.Column="1" Margin="10">
+
+                        <TextBlock x:Name="TitleTB"  FontSize="48"/>
+
+                        <TextBlock x:Name="AuthorTB"  FontSize="20" />
+
+                        <WrapPanel x:Name="GenresWP"  />
+                        <TextBlock x:Name="RatingTB"  FontSize="20"/>
+
+                        <TextBlock Text="Описание"  FontSize="28"/>
+
+                        <TextBlock x:Name="DescriptionTB" Style="{DynamicResource Side3Text}" Width="700"  FontSize="24"/>
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <Button x:Name="AddToWishlistButton" Content="❤︎ В список желаний" Style="{DynamicResource Button4}" Click="AddToWishlistButton_Click"/>
+                            <Button x:Name="AddToCartButton" Content="🛒В корзину" Click="AddToCartButton_Click"  />
+
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <Border Style="{DynamicResource Border1}">
+                    <StackPanel >
+                        <TextBlock Text="Оставить отзыв" HorizontalAlignment="Center" FontSize="32"/>
+                        <TextBlock Text="Оценка" />
+                        <StackPanel x:Name="StarsPanel" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5"/>
+                        
+                            <TextBox x:Name="ReviewTB" Height="150" Style="{DynamicResource ReviewTbx}" AcceptsReturn="True" />
+                        <Button x:Name="SubmitReviewButton" Content="Отправить отзыв" Margin="5,15" Click="SubmitReviewButton_Click" />
+                    </StackPanel>
                 </Border>
 
+                <TextBlock Text="Отзывы" FontSize="32"/>
 
-                <StackPanel Grid.Column="1">
+                <ItemsControl x:Name="ReviewsIC">
 
-                    <TextBlock x:Name="TitleTB" FontSize="32" TextWrapping="Wrap"/>
+                    <ItemsControl.ItemTemplate>
 
-                    <TextBlock x:Name="AuthorTB" FontSize="20"/>
+                        <DataTemplate>
 
-                    <WrapPanel x:Name="GenresWP" />
-
-                    <TextBlock Text="Описание"/>
-
-                    <TextBlock x:Name="DescriptionTB" FontSize="20" TextWrapping="Wrap"/>
-
-                    <StackPanel Orientation="Horizontal">
-
-                        <Button Content="🛒В корзину" />
-
-                        <Button Content="❤︎ В список желаний"/>
-
-                    </StackPanel>
-
-
-                    <StackPanel x:Name="AdminPanel" Orientation="Horizontal" Visibility="Collapsed">
-
-                        <Button Content="Заморозить книгу" />
-
-                    </StackPanel>
-
-                </StackPanel>
-
-            </Grid>
-
-            <Border>
-
-                <StackPanel>
-
-                    <TextBlock Text="Оставить отзыв"/>
-
-                    <TextBlock Text="Оценка" />
-
-                    <StackPanel x:Name="StarsPanel" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
-
-                    </StackPanel>
-                    <TextBlock Text="Текст отзыва" />
-
-                    <TextBox x:Name="ReviewTB" Height="100" TextWrapping="Wrap" AcceptsReturn="True" />
-
-                    <Button Content="Отправить отзыв" Margin="5,15" />
-
-                </StackPanel>
-
-            </Border>
-
-            <TextBlock Text="Отзывы" FontSize="32"/>
-
-            <ItemsControl x:Name="ReviewsIC">
-
-                <ItemsControl.ItemTemplate>
-
-                    <DataTemplate>
-
-                        <Border>
-
-                            <StackPanel>
-
-                                <TextBlock Text="{Binding User.DisplayName}" />
-
-                                <TextBlock Text="{Binding Rating, StringFormat=Оценка: {0}/10}" FontSize="18" />
-
-                                <TextBlock Text="{Binding ReviewText}" TextWrapping="Wrap" FontSize="20"/>
-
-                                <StackPanel Orientation="Horizontal">
-
-                                    <Button Content="Пожаловаться"  Tag="{Binding}"/>
-                                    <Button Content="Заморозить отзыв" Visibility="{Binding RelativeSource={RelativeSource AncestorType=Page}, Path=DataContext.IsAdminVisibility}" Tag="{Binding}"/>
-
+                            <Border Style="{DynamicResource Border2}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding User.DisplayName}"/>
+                                    <TextBlock Text="{Binding Rating, StringFormat=Оценка: {0}/10}" Style="{DynamicResource Side1Text}" />
+                                    <TextBlock Text="{Binding ReviewText}" Style="{DynamicResource Side3Text}"/>
                                 </StackPanel>
-                            </StackPanel>
+                            </Border>
+                        </DataTemplate>
 
-                        </Border>
+                    </ItemsControl.ItemTemplate>
 
-                    </DataTemplate>
+                </ItemsControl>
 
-                </ItemsControl.ItemTemplate>
-
-            </ItemsControl>
-
-        </StackPanel>-->
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

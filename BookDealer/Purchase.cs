@@ -21,6 +21,7 @@ namespace BookDealer
         public string PaymentMethod { get; set; }
         public string PaymentStatus { get; set; }
         public string TransactionID { get; set; }
+        public string DeliveryAddress { get; set; }
         public System.DateTime PurchasedAt { get; set; }
     
         public virtual Book Book { get; set; }

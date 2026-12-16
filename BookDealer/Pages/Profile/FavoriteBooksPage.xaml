@@ -9,6 +9,27 @@
       Title="Избранное">
 
     <Grid>
-        <TextBlock Text="У программиста лапки.😿" Style="{DynamicResource Title1Text}" TextAlignment="Center" HorizontalAlignment="Center"/>
+        <ListBox x:Name="BookLb" ToolTip="Перейти на карточку книги" SelectionChanged="BookLb_SelectionChanged" d:ItemsSource="{d:SampleData ItemCount=5}">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <Image Height="400" Source="{Binding CoverPath}" Stretch="UniformToFill"/>
+                        <TextBlock Text="{Binding Title}"/>
+                        <TextBlock Text="{Binding Author}" Style="{DynamicResource Side3Text}" />
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Убрать" Tag="{Binding}" Click="RemoveFavorite_Click"/>
+                            <TextBlock Text="{Binding Price, StringFormat={}{0:N0} ₽}" Style="{DynamicResource Side1Text}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock x:Name="EmptyMessage" Text="В избранном пока нет книг" Style="{DynamicResource Title1Text}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
     </Grid>
 </Page>

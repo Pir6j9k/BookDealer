@@ -7,8 +7,92 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Профиль">
+    <ScrollViewer>
 
-    <Grid>
-        <TextBlock Text="У программиста лапки.😿" Style="{DynamicResource Title1Text}" TextAlignment="Center" HorizontalAlignment="Center"/>
-    </Grid>
+        <Grid Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" >
+                <TextBlock Text="Личные данные" Style="{DynamicResource Title1Text}"/>
+                <Border Style="{DynamicResource Border}" Width="auto">
+                    <StackPanel>
+                        <ItemsControl x:Name="PersonalDataItems">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#BCB3B3" BorderThickness="0,0,0,1" Padding="5" Margin="4,2">
+
+                                        <StackPanel  >
+                                            <TextBlock Text="{Binding Label}" Style="{DynamicResource Side3Text}"/>
+                                            <TextBlock Text="{Binding Value}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="✎ Редактировать профиль" Click="EditProfile_Click"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="История заказов" Style="{DynamicResource Title1Text}"/>
+                <ListBox x:Name="PurchasesLb" BorderThickness="0"  Style="{DynamicResource  CartLb}" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource OrderSummaryButton}" Tag="{Binding}" Click="Order_Click">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding OrderDate, StringFormat=Заказ от {0:dd.MM.yyyy HH:mm}}" />
+                                        <TextBlock Text="{Binding PaymentStatus, StringFormat=Статус: {0}}" Style="{DynamicResource Side3Text}"/>
+                                        <TextBlock Text="{Binding DeliveryAddress, StringFormat=Адрес: {0}}" Style="{DynamicResource Side3Text}"/>
+                                        <TextBlock Text="{Binding ItemCount, StringFormat=Позиций: {0}}" Style="{DynamicResource Side3Text}"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Total, StringFormat={}{0:N0} ₽}" Style="{DynamicResource Side1Text}" VerticalAlignment="Center" Margin="15,0"/>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="EmptyPurchasesText" Text="Заказов пока нет" HorizontalAlignment="Center" Margin="10" Visibility="Collapsed"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="История отзывов" Style="{DynamicResource Title1Text}" />
+                <ItemsControl x:Name="ReviewsIc">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{DynamicResource Border2}" Width="auto" >
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Book.Title}"/>
+                                    <TextBlock Text="{Binding CreatedAt, StringFormat=Дата: {0:dd.MM.yyyy HH:mm}}" Style="{DynamicResource Side3Text}"/>
+                                    <Border Style="{DynamicResource Border2}" Width="400">
+                                        <TextBox Text="{Binding ReviewText, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70"/>
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal">
+
+                                        <TextBlock Text="Оценка (1–10):" VerticalAlignment="Center" />
+                                        <TextBox Text="{Binding Rating, UpdateSourceTrigger=PropertyChanged}" Foreground="Black" FontWeight="ExtraBold"  FontSize="16"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Удалить" Style="{DynamicResource Button4}" Tag="{Binding}" Click="DeleteReview_Click"/>
+                                        <Button Content="Сохранить" Tag="{Binding}" Click="SaveReview_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Name="EmptyReviewsText" Text="Вы ещё не оставляли отзывов" HorizontalAlignment="Center" Margin="10" Visibility="Collapsed"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+
 </Page>

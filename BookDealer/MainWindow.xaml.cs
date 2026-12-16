@@ -28,11 +28,10 @@ namespace BookDealer
             Core.MainFrame = MainFrame;
 
 
-            if (Core.CurrentUser?.Role?.RoleName == "Администратор")
-                MainFrame.Navigate(new Pages.Admin.AdminPage());
-
-            else
-                MainFrame.Navigate(new Pages.Books.CatalogPage()); 
+            AdminBtn.Visibility = Core.CurrentUser?.Role?.RoleName == "Администратор"
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            MainFrame.Navigate(new Pages.Books.CatalogPage());
         }
 
         private void ThemeChangeBtn_Click(object sender, RoutedEventArgs e)
@@ -56,6 +55,11 @@ namespace BookDealer
             bool isCatalog = e.Content is Pages.Books.CatalogPage;
             SearchBorder.Visibility = isCatalog ? Visibility.Visible : Visibility.Collapsed;
             SearchTb.Text = "";
+
+            FavBtn.Tag = e.Content is Pages.Profile.FavoriteBooksPage;
+            CartBtn.Tag = e.Content is Pages.Profile.CartPage;
+            ProfileBtn.Tag = e.Content is Pages.Profile.ProfilePage || e.Content is Pages.Auth.RegisterPage;
+            AdminBtn.Tag = e.Content is Pages.Admin.AdminPage;
         }
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
@@ -77,6 +81,14 @@ namespace BookDealer
             MainFrame.Navigate(new Pages.Profile.FavoriteBooksPage());
         }
 
+        private void AdminBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (Core.CurrentUser?.Role?.RoleName != "Администратор")
+                return;
+
+            MainFrame.Navigate(new Pages.Admin.AdminPage());
+        }
+
         private void CartBtn_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new Pages.Profile.CartPage());
@@ -86,8 +98,11 @@ namespace BookDealer
         {
             if (Core.CurrentUser == null || Core.CurrentUser.Role?.RoleName == "Гость")
             {
-
-                MainFrame.Navigate(new Pages.Auth.RegisterPage());
+                var registrationWindow = new AuthWindow(openRegistration: true);
+                Application.Current.MainWindow = registrationWindow;
+                registrationWindow.Show();
+                Closing -= Window_Closing;
+                Close();
             }
             else 
                 MainFrame.Navigate(new Pages.Profile.ProfilePage());
@@ -102,10 +117,13 @@ namespace BookDealer
 
             Core.CurrentUser = null;
             AuthWindow auth = new AuthWindow();
-            Application.Current.MainWindow = auth;      
-            auth.Show();                               
+            Application.Current.MainWindow = auth;
+            auth.Show();
 
-            Core.MainWindow.Close();
+            // При обычном закрытии MainWindow показывает диалог подтверждения.
+            // При переходе на авторизацию закрываем его без дополнительного вопроса.
+            Closing -= Window_Closing;
+            Close();
         }
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {

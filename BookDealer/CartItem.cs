@@ -17,6 +17,7 @@ namespace BookDealer
         public int CartItemID { get; set; }
         public int UserID { get; set; }
         public int BookID { get; set; }
+        public int Quantity { get; set; }
         public System.DateTime AddedAt { get; set; }
     
         public virtual Book Book { get; set; }

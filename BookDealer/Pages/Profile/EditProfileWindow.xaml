@@ -1,0 +1,34 @@
+<Window x:Class="BookDealer.Pages.Profile.EditProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{DynamicResource {x:Type Window}}"
+        Title="Редактирование профиля" Height="470" Width="500"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Style="{DynamicResource Center}">
+        <StackPanel Style="{DynamicResource Center}" Orientation="Horizontal">
+            <TextBlock Text="Редактирование" Style="{DynamicResource TitleText}"/>
+            <TextBlock Text="профиля" Style="{DynamicResource Title1Text}"/>
+        </StackPanel>
+
+        <TextBlock Text="Имя" Style="{DynamicResource SideText}"/>
+        <Border Style="{DynamicResource Border}">
+            <TextBox x:Name="NameTb"/>
+        </Border>
+
+        <TextBlock Text="Электронная почта" Style="{DynamicResource SideText}"/>
+        <Border Style="{DynamicResource Border}">
+            <TextBox x:Name="EmailTb"/>
+        </Border>
+
+        <TextBlock Text="Логин" Style="{DynamicResource SideText}"/>
+        <Border Style="{DynamicResource Border}">
+            <TextBox x:Name="LoginTb" IsReadOnly="True"/>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" Style="{DynamicResource Center}">
+            <Button Content="Отмена" Style="{DynamicResource Button4}" Click="CancelBtn_Click"/>
+            <Button Content="Сохранить" Click="SaveBtn_Click"/>
+        </StackPanel>
+        <Button Content="☯︎" ToolTip="Смена темы" Style="{DynamicResource Button6}" Click="ThemeChangeBtn_Click"/>
+    </StackPanel>
+</Window>

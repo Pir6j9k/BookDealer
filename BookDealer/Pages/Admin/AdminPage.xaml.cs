@@ -79,6 +79,48 @@ namespace BookDealer.Pages.Admin
 
 
         }
+
+        private void DeletePurchaseBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var purchase = PurchaseDg.SelectedItem as Purchase;
+            if (purchase == null)
+            {
+                MessageBox.Show("Выберите заказ для удаления.");
+                return;
+            }
+
+            DateTime orderTime = new DateTime(
+                purchase.PurchasedAt.Ticks / TimeSpan.TicksPerSecond * TimeSpan.TicksPerSecond);
+            DateTime orderEndTime = orderTime.AddSeconds(1);
+            var orderItems = Core.DB.Purchases.Where(p =>
+                    p.UserID == purchase.UserID &&
+                    p.DeliveryAddress == purchase.DeliveryAddress &&
+                    p.PaymentStatus == purchase.PaymentStatus &&
+                    p.PurchasedAt >= orderTime &&
+                    p.PurchasedAt < orderEndTime)
+                .ToList();
+
+            var result = MessageBox.Show(
+                $"Удалить заказ от {orderTime:dd.MM.yyyy HH:mm} ({orderItems.Count} поз.)?",
+                "Удаление заказа", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                Core.DB.Purchases.RemoveRange(orderItems);
+                Core.DB.SaveChanges();
+                MessageBox.Show("Заказ удалён.");
+                LoadPurchase();
+            }
+            catch (Exception ex)
+            {
+                Exception inner = ex;
+                while (inner.InnerException != null)
+                    inner = inner.InnerException;
+                MessageBox.Show("Ошибка удаления заказа: " + inner.Message);
+            }
+        }
         private void UserSearchTb_TextChanged(object sender, TextChangedEventArgs e)
         {
             LoadUsers();

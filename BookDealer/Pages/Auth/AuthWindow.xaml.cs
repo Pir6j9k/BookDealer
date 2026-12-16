@@ -20,9 +20,17 @@ namespace BookDealer.Pages.Auth
     public partial class AuthWindow : Window
     {
         public AuthWindow()
+            : this(false)
+        {
+        }
+
+        public AuthWindow(bool openRegistration)
         {
             InitializeComponent();
-            AuthFrame.Navigate(new Pages.Auth.AuthPage());
+            if (openRegistration)
+                AuthFrame.Navigate(new Pages.Auth.RegisterPage());
+            else
+                AuthFrame.Navigate(new Pages.Auth.AuthPage());
         }
     }
 }

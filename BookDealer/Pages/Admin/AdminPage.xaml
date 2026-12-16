@@ -38,26 +38,30 @@
                 </Grid>
             </TabItem>
             <TabItem Header="🧾 Заказы">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"/>
-                        <RowDefinition Height="auto"/>
-                    </Grid.RowDefinitions>
-                    <StackPanel Grid.Row="0" HorizontalAlignment="Left">
-                        <Border Style="{DynamicResource Border}">
-                            <TextBox x:Name="PurchaseSearchTb" ToolTip="Поиск" TextChanged="PurchaseSearchTb_TextChanged" />
-                        </Border>
-                    </StackPanel>
-                    <DataGrid x:Name="PurchaseDg" Grid.Row="1">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding PurchaseID}"/>
-                            <DataGridTextColumn Header="Покупатель" Binding="{Binding User.DisplayName}"/>
-                            <DataGridTextColumn Header="Дата" Binding="{Binding PurchasedAt}"/>
-                            <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding Price}"/>
-                            <DataGridTextColumn Header="Статус" Binding="{Binding PaymentStatus}"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </Grid>
+                <ScrollViewer>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" HorizontalAlignment="Left" Orientation="Horizontal">
+                            <Border Style="{DynamicResource Border}">
+                                <TextBox x:Name="PurchaseSearchTb" ToolTip="Поиск" TextChanged="PurchaseSearchTb_TextChanged" />
+                            </Border>
+                            <Button x:Name="DeletePurchaseBtn" Content="🗑️ Удалить" Style="{DynamicResource Button4}" Click="DeletePurchaseBtn_Click"/>
+                        </StackPanel>
+                        <DataGrid x:Name="PurchaseDg" Grid.Row="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding PurchaseID}"/>
+                                <DataGridTextColumn Header="Покупатель" Binding="{Binding User.DisplayName}"/>
+                                <DataGridTextColumn Header="Дата" Binding="{Binding PurchasedAt}"/>
+                                <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding Price}"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding PaymentStatus}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </ScrollViewer>
             </TabItem>
 
             <TabItem Header="👥 Пользователи">
